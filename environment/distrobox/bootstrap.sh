@@ -12,7 +12,7 @@ shopt -s nullglob
 #
 # ...
 
-devel_boxes=(/home/distrobox/*devel)
+devel_boxes=("/home/$USER/.distroBoxes/devel")
 
 # Methods
 #

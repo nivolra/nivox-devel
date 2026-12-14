@@ -9,7 +9,7 @@
   # If you want to manage your system, using nixpkgs exclusively, omit this module.
 
   # Allow ALL unfree packages in the Nixpkgs repository.
-  # nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfree = true;
 
   # Enable Flatpak.
   services.flatpak.enable = true;
@@ -18,13 +18,15 @@
   programs.appimage = {
     enable = true;
     binfmt = true;
-    package = pkgs.appimage-run.override {
-      extraPkgs = pkgs: [
-        pkgs.fuse-overlayfs
-        pkgs.squashfuse
-        pkgs.squashfsTools
-        pkgs.squashfs-tools-ng
-      ];
-    };
+    #  package = pkgs.appimage-run.override {
+      #  extraPkgs = pkgs: [
+        # pkgs.squashfuse
+        # pkgs.squashfsTools
+        # pkgs.icu
+        # pkgs.libxcrypt-legacy
+        # pkgs.python312
+        # pkgs.python312Packages.torch
+      #  ];
+    #  }
   };
 }

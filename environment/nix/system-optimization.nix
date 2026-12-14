@@ -3,6 +3,11 @@
 { ... }:
 
 {
+  # NIVOS COMMENT
+  # To prevent wasting space, these options will regularly check for way to improve Nix Store usage.
+  # Additionally, automatic upgrades ensure your system will stay up to date.
+  # This does not absolve YOUR RESPONSIBILITY to check the health of your system!
+
   # Optimize Nix Store.
   nix.optimise.automatic = true;
   # nix.optimise.dates = [ "03:45" ]; # Optional; allows customizing optimisation schedule

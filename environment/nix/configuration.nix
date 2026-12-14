@@ -9,11 +9,14 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./features-module.nix
+      ./firewall-module.nix
+      ./ssh-module.nix
+      ./variables-module.nix
       ./software-module.nix
-      ./sysops-module.nix
-      ./game-module.nix
       ./virtualization-module.nix
+      ./game-module.nix
       ./themes-module.nix
+      ./system-optimization.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -49,23 +52,25 @@
   };
 
   # Enable the X11 windowing system.
-  # You can disable this if you're only using the Wayland session.
-  services.xserver.enable = false;
+  services.xserver.enable = true;
 
-  # Exclude Xorg Packages.
+  # Exclude certain Xorg packages.
   services.xserver.excludePackages = with pkgs; [
     xterm
   ];
 
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  # Enable the Ly Login Manager 
+  services.displayManager.ly.enable = true;
+  
+  # Enable the XFCE Desktop Environment.
+  services.xserver.desktopManager.xfce.enable = true;
 
-  # Exclude KDE Plasma Packages.
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    discover
-    kmail
-    merkuro
+  # Exclude certain XFCE packages.
+  environment.xfce.excludePackages = with pkgs; [
+    mousepad
+    parole
+    ristretto
+    xfce4-screenshooter
   ];
 
   # Configure keymap in X11
@@ -79,6 +84,9 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Graphical Manager for printing devices.
+  programs.system-config-printer.enable = true;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
@@ -105,9 +113,12 @@
   users.users."nivolra" = {
     isNormalUser = true;
     description = "Nivolra";
-    extraGroups = [ "networkmanager" "wheel" "gamemode" "libvirtd" ];
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "gamemode" ];
     packages = with pkgs; [
 
+      # Bluetooth Device Management
+      blueman
+    
       # Terminal Apps
       starship
       fastfetch
@@ -115,13 +126,35 @@
       cava
       fortune
 
+      # XFCE Apps
+      xfce4-whiskermenu-plugin
+      xfce4-clipman-plugin
+      libnotify
+
+      # Plasma Apps
+      qt6Packages.qt6ct # Theming for QT6 Apps
+      libsForQt5.qt5ct # Theming for QT5 Apps
+
       # GNOME Apps 
       gnome-disk-utility
       gnome-firmware
+      gnome-screenshot
+      gnome-calendar
       gnome-calculator
       baobab # Disk Usage Analyzer
+      eog # Image Viewer
       papers # PDF Viewer and Editor
 
+      # Archive Operations
+      file-roller
+
+      # Communication
+      element-desktop
+      
+      # Media Operations
+      vlc
+      libdvdcss # DVD Decryption
+      filezilla
     ];
   };
 
@@ -134,14 +167,11 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    
     # Terminal apps
     vim # The Nano editor is also installed by default.
     git
     curl
-    wget  
-    libnotify
-
+    wget
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -156,15 +186,6 @@
 
   # Enable Firmware Updater.
   services.fwupd.enable = true;
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
@@ -188,6 +209,6 @@
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Did you read the comment?
 
 }
