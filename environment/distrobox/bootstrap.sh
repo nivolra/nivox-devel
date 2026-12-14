@@ -5,14 +5,14 @@
 # Don't let the script continue if anything fails.
 # Set Globbing to produce NO arguments if no match directory is found.
 
-set -euo pipefail
+set -uo pipefail
 shopt -s nullglob
 
 # Variables
 #
 # ...
 
-devel_boxes=("/home/$USER/.distroBoxes/devel")
+devel_boxes=("$HOME"/.distroBoxes/*devel)
 
 # Methods
 #

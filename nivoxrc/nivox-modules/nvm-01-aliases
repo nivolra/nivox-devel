@@ -1,0 +1,21 @@
+# Module for Aliases
+
+alias ll='ls -lh'
+
+# Dependent on Fastfetch
+#
+if command -v fastfetch > /dev/null; then
+	alias nv-fetch='fastfetch --config "$HOME"/.config/fastfetch/Nivox.jsonc'
+fi
+
+# Dependent on Vim
+if command -v vim > /dev/null; then
+
+	alias commit='EDITOR=vim git commit'
+	alias visudo='EDITOR=vim visudo'
+fi
+
+# Dependent on Distrobox
+if command -v distrobox > /dev/null; then
+	alias devel='distrobox enter devel -nw'
+fi 

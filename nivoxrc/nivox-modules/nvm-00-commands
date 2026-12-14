@@ -1,0 +1,120 @@
+function sys-life() {
+
+	local HOME_TIMESTAMP
+	local UNIX_TIMESTAMP
+	local LIFETIME
+
+	HOME_TIMESTAMP=$(stat -c %W "$HOME")
+	UNIX_TIMESTAMP=$(date +%s)
+
+	if [ "$HOME_TIMESTAMP" -eq 0 ]; then
+		echo "Couldn't retrieve system age. Aborting."
+		return 1
+	fi
+
+	LIFETIME=$(( ($UNIX_TIMESTAMP - $HOME_TIMESTAMP) / 86400 ))
+
+	case $LIFETIME in
+		0) echo "Your new home. Yay!" ;;
+		1) echo "It feels like you've come here just yesterday." ;;
+		7) echo "A week has passed." ;;
+		13) echo "A slasher's favorite number." ;;
+		14) echo "Two weeks have passed." ;;
+		20) echo "Twenty minute adventure. In and out." ;;
+		30) echo "A month has passed." ;;
+		32) echo "Meine Adern sind aus Eis." ;;
+		50) echo "A trip from Japan to Egypt." ;;
+		67) echo "An icy queen of mine would approve this number..." ;;
+		69) echo "...Haha." ;;
+		100) echo "Days or years? Stolas can't tell." ;;
+		150) echo "The number of stars in Super Mario 64 DS." ;;
+		180) echo "A popular German saying goes 'Ich komm mit 100 Sachen 80'.";;
+		200) echo "Who said you couldn't complete a game 200%?" ;;
+		365) echo "In three out of four cases, this is a year." ;;
+		420) echo "It's just a popular number, I suppose." ;;
+		500) echo "You DO realize I am running out of messages here, right?" ;;
+		999) echo "...You must be joking." ;;
+		1000) echo "That's it. I am out.";;
+		*) echo "Home Sweet Home for $LIFETIME days!" ;;
+	esac	
+}
+
+function sql-init() {
+
+	if ! command -v podman &> /dev/null; then
+		echo "Podman isn't installed."
+		return 1
+	fi
+
+	local IMAGE="mariadb:lts"
+	local CONTAINER_NAME="sql-server"
+
+	if podman container exists "$CONTAINER_NAME"; then
+		echo "Container $CONTAINER_NAME already exists. Aborting."
+		return 1
+	fi
+
+	if ! podman pull "docker.io/$IMAGE"; then
+		echo "Couldn't pull $IMAGE. Aborting." 
+		return 1
+	fi
+
+	if ! podman run --detach --name "$CONTAINER_NAME" --env MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -p 127.0.0.1:3306:3306 "$IMAGE"; then
+		echo "Couldn't deploy $CONTAINER_NAME. Aborting."
+		return 1
+	fi
+
+	
+	echo "MariaDB is successfully deployed!"
+	echo "Don't forget to shutdown the container with 'sql-shutdown' once you're done."
+}
+
+function sql-override() {
+	
+	
+	if ! command -v podman &> /dev/null; then
+		echo "Podman isn't installed."
+		return 1	
+	fi
+
+	local IMAGE="mariadb:lts"
+	local CONTAINER_NAME="sql-server"
+	
+	if podman container exists "$CONTAINER_NAME"; then
+		echo "Existing container found."
+		if ! podman rm -f "$CONTAINER_NAME"; then
+			echo "Couldn't remove container $CONTAINER_NAME. Aborting."
+			return 1
+		fi
+	fi
+
+	if ! podman pull "docker.io/$IMAGE"; then
+		echo "Couldn't pull $IMAGE. Aborting." 
+		return 1
+	fi
+
+	if ! podman run --detach --name "$CONTAINER_NAME" --env MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -p 127.0.0.1:3306:3306 "$IMAGE"; then
+		echo "Couldn't deploy $CONTAINER_NAME. Aborting."
+		return 1
+	fi
+	
+	echo "MariaDB is successfully deployed!"
+	echo "Don't forget to shutdown the container with 'sql-shutdown' once you're done."
+}
+
+function sql-shutdown() {
+
+	if ! command -v podman &> /dev/null; then
+		echo "Podman isn't installed."
+		return 1
+	fi
+
+	local CONTAINER_NAME="sql-server"
+
+	if podman container exists "$CONTAINER_NAME"; then
+		podman container stop "$CONTAINER_NAME"
+	else
+		echo "Container $CONTAINER_NAME not found!"
+		return 1
+	fi
+}

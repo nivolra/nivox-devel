@@ -1,0 +1,10 @@
+# This file will load each Nivox Module.
+
+NIVOX="$HOME/.nivox"
+
+for module in "$NIVOX"/nivox-modules/nvm*; do
+
+	if [ -f "$module" ]; then
+		. "$module"
+	fi
+done 

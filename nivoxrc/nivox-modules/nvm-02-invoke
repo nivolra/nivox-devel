@@ -1,0 +1,17 @@
+# Module for autostarting certain applications
+
+# A modern shell prompt written in Rust.
+if [ -n "$BASH_VERSION" ] && command -v starship > /dev/null ; then
+	eval "$(starship init bash)"
+fi
+
+# Fastfetch
+if command -v fastfetch > /dev/null; then
+	fastfetch
+fi
+
+# Dependent on nvm-commands.
+# Special message on Your Desktop.
+if command -v notify-send > /dev/null && command -v sys-life > /dev/null; then
+	notify-send "Your Voice. Your expression." "$(sys-life)"
+fi
