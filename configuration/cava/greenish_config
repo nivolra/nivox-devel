@@ -7,11 +7,11 @@ autosens = 1
 
 [color]
 gradient = 1
-gradient_color_1 = '#CCCCCC'
-gradient_color_2 = '#999999'
-gradient_color_3 = '#FFFFFF'
-gradient_color_4 = '#ABBCDA'
-gradient_color_5 = '#E7D8B1'
-gradient_color_6 = '#CCCCCC'
-gradient_color_7 = '#999999'
+gradient_color_1 = '#54726C'
+gradient_color_2 = '#7BB0A4'
+gradient_color_3 = '#8EE3AC'
+gradient_color_4 = '#B4E09A'
+gradient_color_5 = '#8EE3CD'
+gradient_color_6 = '#CCE38E'
+gradient_color_7 = '#D6C790'
 gradient_color_8 = '#FFFFFF'
