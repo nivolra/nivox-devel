@@ -1,0 +1,63 @@
+function dbx-init() {
+
+	local DBX_DIR
+	local DBX_HOME
+	local DBX_CONF
+	local DBX_INI
+
+	DBX_DIR="$HOME/.distroBoxes"
+	DBX_HOME="$DBX_DIR/devel"
+	DBX_CONF="$HOME/.local/share/nivox/distrobox"
+	DBX_INI="$DBX_CONF/devel.ini"	
+
+	mkdir -p "$DBX_DIR"
+	mkdir -p "$DBX_CONF"
+
+	if [ ! -f "$DBX_CONF/devel.ini" ]; then
+		echo '[devel]' > "$DBX_INI"
+		echo 'image=ubuntu:latest' > "$DBX_INI"
+		echo 'pull=true' >> "$DBX_INI"
+		echo 'replace=true' >> "$DBX_INI"
+		echo 'init=false' >> "$DBX_INI"	
+		echo 'additional_packages="neovim libgtk-3-common libwebkitgtk-6.0-4 libgtk-4-common libwebkit2gtk-4.1-0 default-jdk"' >> "$DBX_INI"
+		echo 'root=false' >> "$DBX_INI"
+		echo "home=$DBX_HOME" >> "$DBX_INI"
+		echo 'start_now=false' >> "$DBX_INI"
+
+		echo "Creating Container..."
+
+		if ! distrobox assemble create --file "$DBX_INI"; then
+			echo "Couldn't assemble the container. Aborting."
+			return 1
+		fi 		
+
+		mkdir -p "$DBX_HOME"/{workspace,bin,lib,doc}
+
+		echo
+		echo "Installing Eclipse IDE inside Container..."
+
+		if ! wget -O "$DBX_HOME/eclipse-linux-gtk.tar.gz" "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-linux-gtk-x86_64.tar.gz&r=1"; then
+			echo "Couldn't download Eclipse IDE for Linux!"
+			echo "Try downloading it yourself from this link: https://www.eclipse.org/downloads/packages/"
+			echo "After downloading the correct version, extract it to $DBX_HOME."
+		else
+			if tar -xzf "$DBX_HOME/eclipse-linux-gtk.tar.gz" -C "$DBX_HOME"; then
+				echo "Succesfully installed Eclipse IDE!"
+			fi
+		fi
+
+		echo
+		echo "Installing HeidiSQL inside Container..."
+
+		if ! wget -O "$DBX_HOME/heidisql.deb" "https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.23/heidisql_12.23_amd64.deb"; then	
+			echo "Couldn't download HeidiSQL for Linux!"
+			echo "Try downloading it yourself from this link: https://www.heidisql.com/download.php"
+			echo "After downloading the correct version, place it in $DBX_HOME."
+		else
+			if distrobox enter devel -T -nw -- sudo apt install "$DBX_HOME/heidisql.deb"; then 
+				echo "Succesfully installed HeidiSQL! Run it via the 'heidisql' command."
+			fi
+		fi
+	fi
+
+}
