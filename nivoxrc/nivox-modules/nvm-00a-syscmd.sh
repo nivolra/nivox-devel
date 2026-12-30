@@ -20,29 +20,23 @@
 #
 # ---------
 
-readonly WHITE=$'\033[0;37m'
-readonly RED=$'\033[0;31m'
-readonly GREEN=$'\033[0;32m'
-readonly YELLOW=$'\033[0;33m'
-readonly RESET=$'\033[0m'
-
 function sys-life() {
 
-	local HOME_TIMESTAMP
-	local UNIX_TIMESTAMP
-	local LIFETIME
+	local home_timestamp
+	local unix_timestamp
+	local lifetime
 
-	HOME_TIMESTAMP=$(stat -c %W "$HOME")
-	UNIX_TIMESTAMP=$(date +%s)
+	home_timestamp=$(stat -c %W "$HOME")
+	unix_timestamp=$(date +%s)
 
-	if [ "$HOME_TIMESTAMP" -eq 0 ]; then
+	if [[ "$home_timestamp" -eq 0 ]]; then
 		echo "Couldn't retrieve system age. Aborting."
 		return 1
 	fi
 
-	LIFETIME=$(( ($UNIX_TIMESTAMP - $HOME_TIMESTAMP) / 86400 ))
+	lifetime=$(( (unix_timestamp - home_timestamp) / 86400 ))
 
-	case $LIFETIME in
+	case $lifetime in
 		0) echo "Your new home. Yay!" ;;
 		1) echo "It feels like you've come here just yesterday." ;;
 		7) echo "A week has passed." ;;
@@ -63,6 +57,8 @@ function sys-life() {
 		500) echo "You DO realize I am running out of messages here, right?" ;;
 		999) echo "...You must be joking." ;;
 		1000) echo "That's it. I am out.";;
-		*) echo "Home Sweet Home for $LIFETIME days!" ;;
+		*) echo "Home Sweet Home for $lifetime days!" ;;
 	esac	
 }
+
+function sys-help() { # ... }

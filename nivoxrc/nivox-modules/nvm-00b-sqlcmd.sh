@@ -98,3 +98,10 @@ function sql-shutdown() {
 		return 1
 	fi
 }
+
+function sql-help() { # ... }
+
+# ---------------
+# --- HELPERS ---
+
+function _check_dep() { # ... }
